@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="form-page">
+    <div class="form-header">
+        <a href="/week/{{ week.week_number }}" class="back-link">← Week {{ week.week_number }}</a>
+        <h2>Add Note <span class="accent">Week {{ week.week_number }} · {{ week.title }}</span></h2>
+    </div>
+    <div class="card">
+        <form action="/add_note/{{ week.week_number }}" method="post">
+            <div class="field">
+                <label>Note Title</label>
+                <input name="title" placeholder="e.g. How pointers work" required autofocus>
+            </div>
+            <div class="field">
+                <label>Tag <span class="muted">(optional)</span></label>
+                <input name="tag" placeholder="e.g. concept, debug, aha-moment">
+            </div>
+            <div class="field">
+                <label>Content</label>
+                <textarea name="content" rows="12" placeholder="Write your note here..." required></textarea>
+            </div>
+            <div class="form-actions">
+                <a href="/week/{{ week.week_number }}" class="btn btn-ghost">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Note →</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

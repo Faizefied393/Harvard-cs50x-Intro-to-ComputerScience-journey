@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="dashboard-header">
+    <div>
+        <h2>Hey, {{ username }} 👋</h2>
+        <p class="muted">Here's where you stand in CS50x</p>
+    </div>
+    <a href="/export" class="btn btn-ghost">Export Journal ↓</a>
+</div>
+
+<!-- Stats row -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-num">{{ completed }}<span>/10</span></div>
+        <div class="stat-label">Weeks Complete</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-num">{{ in_progress }}</div>
+        <div class="stat-label">In Progress</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-num">{{ notes_count }}</div>
+        <div class="stat-label">Total Notes</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-num">{{ favorites_count }}</div>
+        <div class="stat-label">Favorites</div>
+    </div>
+</div>
+
+<!-- Progress bar -->
+<div class="progress-section">
+    <div class="progress-label">
+        <span>Overall Progress</span>
+        <span class="progress-pct">{{ progress_pct }}%</span>
+    </div>
+    <div class="progress-bar-bg">
+        <div class="progress-bar-fill" style="width: {{ progress_pct }}%"></div>
+    </div>
+</div>
+
+<!-- Chart -->
+<div class="chart-section">
+    <canvas id="weekChart" height="80"></canvas>
+</div>
+
+<!-- Week grid -->
+<h3 class="section-title">All Weeks</h3>
+<div class="week-grid">
+    {% for week in weeks %}
+    <a href="/week/{{ week.week_number }}" class="week-card status-{{ week.status | replace(' ', '-') | lower }}">
+        <div class="week-num">Week {{ week.week_number }}</div>
+        <div class="week-title">{{ week.title }}</div>
+        <div class="status-badge">{{ week.status }}</div>
+    </a>
+    {% endfor %}
+</div>
+
+<!-- Recent activity -->
+{% if recent_notes %}
+<h3 class="section-title">Recent Notes</h3>
+<div class="recent-list">
+    {% for note in recent_notes %}
+    <a href="/week/{{ note.week_number }}" class="recent-item">
+        <div class="recent-left">
+            {% if note.favorite %}<span class="fav-star">★</span>{% endif %}
+            <span class="recent-title">{{ note.title }}</span>
+            {% if note.tag %}<span class="tag-chip">{{ note.tag }}</span>{% endif %}
+        </div>
+        <span class="recent-week">Week {{ note.week_number }} · {{ note.week_title }}</span>
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+<script>
+const weekData = {{ weeks | tojson }};
+</script>
+{% endblock %}

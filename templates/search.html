@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<h2>Search Notes</h2>
+
+<div class="search-bar">
+    <form action="/search" method="get">
+        <div class="search-input-wrap">
+            <input name="q" value="{{ q }}" placeholder="Search by title, tag, or content…" autofocus>
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+</div>
+
+{% if all_tags %}
+<div class="tag-cloud">
+    <span class="muted small">Browse by tag:</span>
+    {% for t in all_tags %}
+    <a href="/search?tag={{ t.tag }}" class="tag-chip {% if tag == t.tag %}active{% endif %}">{{ t.tag }}</a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if results %}
+<p class="muted">{{ results | length }} result(s) found</p>
+{% for result in results %}
+<div class="note-card">
+    <div class="note-top">
+        <div>
+            <span class="note-title">{{ result.title }}</span>
+            {% if result.tag %}<span class="tag-chip">{{ result.tag }}</span>{% endif %}
+            {% if result.favorite %}<span class="fav-star">★</span>{% endif %}
+        </div>
+        <a href="/week/{{ result.week_number }}" class="btn btn-ghost btn-sm">Week {{ result.week_number }} · {{ result.week_title }}</a>
+    </div>
+    <p class="note-content">{{ result.content }}</p>
+    <div class="note-date">{{ result.created_at[:16] }}</div>
+</div>
+{% endfor %}
+{% elif q or tag %}
+<div class="empty-state">
+    <p>No notes found{% if q %} for "{{ q }}"{% endif %}{% if tag %} with tag "{{ tag }}"{% endif %}.</p>
+</div>
+{% endif %}
+{% endblock %}

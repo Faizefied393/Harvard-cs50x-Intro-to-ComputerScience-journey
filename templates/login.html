@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <span class="auth-icon">⬡</span>
+            <h2>Welcome back</h2>
+            <p>Continue your CS50 journey</p>
+        </div>
+        <form action="/login" method="post">
+            <div class="field">
+                <label>Username</label>
+                <input name="username" placeholder="your_username" required autocomplete="username">
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input name="password" type="password" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Login →</button>
+        </form>
+        <p class="auth-switch">New here? <a href="/register">Create an account</a></p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS50 Journey Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <nav>
+        <a href="/" class="nav-brand">
+            <span class="brand-icon">⬡</span>
+            <span>CS50 Journey Hub</span>
+        </a>
+        <div class="nav-links">
+            {% if session["user_id"] %}
+                <a href="/dashboard">Dashboard</a>
+                <a href="/favorites">Favorites</a>
+                <a href="/search">Search</a>
+                <a href="/export" class="export-link">Export</a>
+                <a href="/logout" class="nav-logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register" class="nav-cta">Register</a>
+            {% endif %}
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for message in messages %}
+                        <div class="flash">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>Built for CS50x · Track every week of your journey</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>

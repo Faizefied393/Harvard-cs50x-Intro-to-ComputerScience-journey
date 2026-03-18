@@ -1,0 +1,124 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="week-header">
+    <div class="week-nav">
+        {% if prev_week is not none %}
+        <a href="/week/{{ prev_week }}" class="week-nav-btn">← Week {{ prev_week }}</a>
+        {% endif %}
+        <a href="/dashboard" class="week-nav-btn">Dashboard</a>
+        {% if next_week is not none %}
+        <a href="/week/{{ next_week }}" class="week-nav-btn">Week {{ next_week }} →</a>
+        {% endif %}
+    </div>
+    <h2>Week {{ week.week_number }} <span class="accent">{{ week.title }}</span></h2>
+</div>
+
+<div class="week-layout">
+    <!-- Left: status + reflection -->
+    <div class="week-main">
+        <div class="card">
+            <h3>Week Status</h3>
+            <form action="/week/{{ week.week_number }}" method="post">
+                <input type="hidden" name="action" value="update_week">
+                <div class="field">
+                    <label>Status</label>
+                    <select name="status">
+                        <option {% if week.status == 'Not Started' %}selected{% endif %}>Not Started</option>
+                        <option {% if week.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                        <option {% if week.status == 'Complete' %}selected{% endif %}>Complete</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Reflection / Notes to self</label>
+                    <textarea name="reflection" rows="5" placeholder="What did you learn? What was hard? What clicked?">{{ week.reflection }}</textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+
+        <!-- Notes section -->
+        <div class="notes-header">
+            <h3>Notes ({{ notes | length }})</h3>
+            <div class="notes-actions">
+                {% if all_tags %}
+                <div class="tag-filters">
+                    <a href="/week/{{ week.week_number }}" class="tag-filter {% if not tag_filter %}active{% endif %}">All</a>
+                    {% for t in all_tags %}
+                    <a href="/week/{{ week.week_number }}?tag={{ t.tag }}" class="tag-filter {% if tag_filter == t.tag %}active{% endif %}">{{ t.tag }}</a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <a href="/add_note/{{ week.week_number }}" class="btn btn-primary">+ Add Note</a>
+            </div>
+        </div>
+
+        {% for note in notes %}
+        <div class="note-card">
+            <div class="note-top">
+                <div>
+                    <span class="note-title">{{ note.title }}</span>
+                    {% if note.tag %}<span class="tag-chip">{{ note.tag }}</span>{% endif %}
+                </div>
+                <div class="note-actions">
+                    <form action="/toggle_favorite/{{ note.id }}" method="post" style="display:inline">
+                        <button type="submit" class="btn-icon {% if note.favorite %}fav-active{% endif %}" title="Toggle favorite">★</button>
+                    </form>
+                    <a href="/edit_note/{{ note.id }}" class="btn-icon" title="Edit">✏️</a>
+                    <form action="/delete_note/{{ note.id }}" method="post" style="display:inline" onsubmit="return confirm('Delete this note?')">
+                        <button type="submit" class="btn-icon btn-danger" title="Delete">🗑</button>
+                    </form>
+                </div>
+            </div>
+            <p class="note-content">{{ note.content }}</p>
+            <div class="note-date">{{ note.created_at[:16] }}</div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No notes yet for this week.</p>
+            <a href="/add_note/{{ week.week_number }}" class="btn btn-primary">Add your first note →</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Right sidebar -->
+    <div class="week-sidebar">
+        <!-- Concepts checklist -->
+        {% if concepts %}
+        <div class="card">
+            <h3>Key Concepts</h3>
+            <div class="concepts-list">
+                {% for concept in concepts %}
+                <label class="concept-item">
+                    <input type="checkbox" class="concept-check" data-key="w{{ week.week_number }}-{{ loop.index }}">
+                    <span>{{ concept }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Resources -->
+        <div class="card">
+            <h3>Resources</h3>
+            {% for res in resources %}
+            <div class="resource-item">
+                <a href="{{ res.url }}" target="_blank" rel="noopener">{{ res.label }}</a>
+                <form action="/delete_resource/{{ res.id }}" method="post" style="display:inline">
+                    <button type="submit" class="btn-icon btn-danger" title="Remove">×</button>
+                </form>
+            </div>
+            {% else %}
+            <p class="muted small">No resources yet.</p>
+            {% endfor %}
+
+            <form action="/week/{{ week.week_number }}" method="post" class="resource-form">
+                <input type="hidden" name="action" value="add_resource">
+                <input name="label" placeholder="Label (e.g. CS50 Docs)" required>
+                <input name="url" placeholder="https://..." required>
+                <button type="submit" class="btn btn-ghost btn-sm">Add Resource</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

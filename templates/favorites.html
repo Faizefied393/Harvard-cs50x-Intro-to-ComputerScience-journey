@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<h2>⭐ Favorite Notes</h2>
+
+{% if notes %}
+<p class="muted">{{ notes | length }} favorited note(s)</p>
+{% for note in notes %}
+<div class="note-card">
+    <div class="note-top">
+        <div>
+            <span class="note-title">{{ note.title }}</span>
+            {% if note.tag %}<span class="tag-chip">{{ note.tag }}</span>{% endif %}
+        </div>
+        <div class="note-actions">
+            <form action="/toggle_favorite/{{ note.id }}" method="post" style="display:inline">
+                <button type="submit" class="btn-icon fav-active" title="Remove from favorites">★</button>
+            </form>
+            <a href="/week/{{ note.week_number }}" class="btn btn-ghost btn-sm">Week {{ note.week_number }} · {{ note.week_title }}</a>
+        </div>
+    </div>
+    <p class="note-content">{{ note.content }}</p>
+    <div class="note-date">{{ note.created_at[:16] }}</div>
+</div>
+{% endfor %}
+{% else %}
+<div class="empty-state">
+    <p>No favorites yet. Star notes from any week to see them here.</p>
+    <a href="/dashboard" class="btn btn-primary">Go to Dashboard →</a>
+</div>
+{% endif %}
+{% endblock %}

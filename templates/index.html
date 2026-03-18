@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<section class="hero">
+    <div class="hero-tag">CS50x Progress Tracker</div>
+    <h1>Track every step<br>of your <span class="accent">CS50 journey.</span></h1>
+    <p class="hero-sub">Add notes, reflect on each week, save resources, and watch your progress grow — one problem set at a time.</p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="/register">Start Tracking →</a>
+        <a class="btn btn-ghost" href="/login">I have an account</a>
+    </div>
+    <div class="hero-features">
+        <div class="feature-pill">📓 Per-week notes</div>
+        <div class="feature-pill">📊 Progress tracking</div>
+        <div class="feature-pill">🔖 Favorites</div>
+        <div class="feature-pill">🔍 Full-text search</div>
+        <div class="feature-pill">📤 Export journal</div>
+        <div class="feature-pill">🌙 Dark mode</div>
+    </div>
+</section>
+
+<div class="week-preview">
+    {% set weeks = ["Scratch", "C", "Arrays", "Algorithms", "Memory", "Data Structures", "Python", "SQL", "HTML/CSS/JS", "Flask"] %}
+    {% for w in weeks %}
+    <div class="preview-chip">Week {{ loop.index0 }} · {{ w }}</div>
+    {% endfor %}
+</div>
+{% endblock %}
